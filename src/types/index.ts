@@ -35,6 +35,7 @@ export interface Project {
 
   // ✅ Video için eklendi
   youtubeUrl?: string;
+  virtualTourUrl?: string;
 }
 
 export interface PhotographerInfo {

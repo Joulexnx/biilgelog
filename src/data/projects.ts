@@ -14,6 +14,7 @@ export const projects: Project[] = [
     location: 'Hacı Bayram, Cumhuriyet Cd. No: 2/1, 06050 Altındağ/Ankara',
 
     youtubeUrl: "https://www.youtube.com/watch?v=TRB6zCPgN90",
+    virtualTourUrl: 'https://sanalmuze.gov.tr/muzeler/ankara-kurtulus-savasi-muzesi/',
 
 
     images: [

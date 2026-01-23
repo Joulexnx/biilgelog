@@ -387,6 +387,7 @@ interface PhotographerInfo {
     youtube?: string;
     tiktok?: string;
     youtubeUrl?: string;
+    virtualTourUrl?: string;
   };
   portraitImage: string;
 }

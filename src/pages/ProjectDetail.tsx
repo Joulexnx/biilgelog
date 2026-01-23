@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Calendar, MapPin, Camera, User } from 'lucide-react';
+import { Calendar, MapPin, Camera, User, ExternalLink } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { getProjectBySlug } from '@/data/projects';
 import { ImageWithLightbox } from '@/components/portfolio/ImageWithLightbox';
 import { Lightbox } from '@/components/portfolio/Lightbox';
+import type { Project } from '@/types';
 
 /**
  * Project detail page with hero image, gallery, and full-screen lightbox
@@ -15,7 +16,7 @@ import { Lightbox } from '@/components/portfolio/Lightbox';
  */
 export default function ProjectDetail() {
   const { slug } = useParams<{ slug: string }>();
-  const project = slug ? getProjectBySlug(slug) : undefined;
+  const project = slug ? (getProjectBySlug(slug) as Project | undefined) : undefined;
 
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -52,7 +53,7 @@ export default function ProjectDetail() {
     return null;
   };
 
-  const youtubeEmbedUrl = getYoutubeEmbedUrl((project as any).youtubeUrl);
+  const youtubeEmbedUrl = getYoutubeEmbedUrl(project.youtubeUrl);
 
   return (
     <>
@@ -121,26 +122,6 @@ export default function ProjectDetail() {
 
             <Separator />
 
-            {/* ✅ Video Alanı (youtubeUrl varsa göster) */}
-            {youtubeEmbedUrl && (
-              <div className="space-y-3">
-                <h2 className="text-xl md:text-2xl font-light tracking-wide">
-                  Video
-                </h2>
-
-                <div className="relative w-full overflow-hidden rounded-sm border border-border bg-muted aspect-video">
-                  <iframe
-                    src={youtubeEmbedUrl}
-                    title={`${project.title} video`}
-                    className="absolute inset-0 w-full h-full"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                    loading="lazy"
-                  />
-                </div>
-              </div>
-            )}
-
             {/* Description */}
             <div className="space-y-4">
               <p className="text-lg md:text-xl font-light leading-relaxed text-foreground">
@@ -159,6 +140,7 @@ export default function ProjectDetail() {
                   <p className="font-light text-foreground">{project.camera}</p>
                 </div>
               )}
+
               {project.client && (
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 text-sm font-light tracking-wide uppercase text-muted-foreground">
@@ -169,6 +151,54 @@ export default function ProjectDetail() {
                 </div>
               )}
             </div>
+
+            {/* ✅ Video + Sanal Tur (varsa) */}
+            {(youtubeEmbedUrl || project.virtualTourUrl) && (
+              <div className="space-y-8 pt-2">
+                {/* Video */}
+                {youtubeEmbedUrl && (
+                  <div className="space-y-3">
+                    <h2 className="text-xl md:text-2xl font-light tracking-wide">
+                      Video
+                    </h2>
+
+                    <div className="relative w-full overflow-hidden rounded-sm border border-border bg-muted aspect-video">
+                      <iframe
+                        src={youtubeEmbedUrl}
+                        title={`${project.title} video`}
+                        className="absolute inset-0 w-full h-full"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowFullScreen
+                        loading="lazy"
+                      />
+                    </div>
+                  </div>
+                )}
+
+                {/* Sanal Tur */}
+                {project.virtualTourUrl && (
+                  <div className="space-y-3">
+                    <h2 className="text-xl md:text-2xl font-light tracking-wide">
+                      Sanal Tur
+                    </h2>
+
+                    <a
+                      href={project.virtualTourUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2 border border-border rounded-sm hover:bg-accent transition-colors font-light w-fit"
+                    >
+                      <ExternalLink className="size-4" />
+                      Sanal müze turunu aç
+                    </a>
+
+                    <p className="text-xs text-muted-foreground font-light">
+                      Not: Bazı sanal müze sayfaları güvenlik nedeniyle site içinde açılmayabilir. Bu yüzden en sorunsuz yöntem yeni sekmede açmaktır.
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
           </motion.div>
         </section>
 
