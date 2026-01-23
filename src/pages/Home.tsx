@@ -35,7 +35,7 @@ export default function Home() {
           e.currentTarget.style.opacity = "0";
         }}
       >
-        <source src="/videos/bilgeloggg.mp4" type="video/mp4" />
+        <source src="/videos/biilgeloggg.mp4" type="video/mp4" />
       </video>
 
       {/* Gradient Overlay for text readability */}
