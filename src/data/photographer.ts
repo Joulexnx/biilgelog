@@ -31,7 +31,7 @@ Her video ve paylaşım, “şehrin ruhunu” yakalayan küçük bir günlük gi
 
   education: "Saha deneyimi + sürekli pratik (fotoğraf/video içerik üretimi)",
   location: "Ankara, TR",
-  email: "",
+  email: "biilgelog@gmail.com",
   phone: "",
   availability: "İş birliklerine açığız — mesaj atabilirsiniz.",
 
