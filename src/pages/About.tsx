@@ -12,10 +12,8 @@ export default function About() {
   return (
     <>
       <SEOHead
-        title="About"
-        description={`Learn about ${photographerInfo.name}, ${photographerInfo.tagline}. ${
-          photographerInfo.biography.split("\n\n")[0]
-        }`}
+        title="Hakkımda"
+        description={photographerInfo.biography.split("\n\n")[0]}
         image={photographerInfo.portraitImage}
       />
 
@@ -150,7 +148,7 @@ export default function About() {
                 {/* Contact Info */}
                 <div className="pt-4 space-y-2">
                   <div className="text-sm font-light tracking-wide">
-                    <span className="text-muted-foreground">Email: </span>
+                    <span className="text-muted-foreground">E-posta: </span>
                     <a
                       href={`mailto:${photographerInfo.email}`}
                       className="text-foreground hover:text-muted-foreground transition-colors"
@@ -159,7 +157,7 @@ export default function About() {
                     </a>
                   </div>
                   <div className="text-sm font-light tracking-wide">
-                    <span className="text-muted-foreground">Location: </span>
+                    <span className="text-muted-foreground">Konum: </span>
                     <span className="text-foreground">{photographerInfo.location}</span>
                   </div>
                 </div>

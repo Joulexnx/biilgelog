@@ -12,8 +12,8 @@ export default function Portfolio() {
   return (
     <>
       <SEOHead 
-        title="Portfolio"
-        description="Browse my complete photography portfolio featuring portraits, landscapes, editorial work, architecture, and documentary projects."
+        title="Mekanlar"
+        description="Ankara ve ötesinde gezdiğimiz mekanlar: fotoğraflar, videolar ve sanal turlar."
       />
       
       <div className="min-h-screen">

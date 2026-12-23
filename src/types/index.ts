@@ -10,6 +10,14 @@ export type ProjectCategory =
   | 'architecture'
   | 'documentary';
 
+export const categoryLabels: Record<ProjectCategory, string> = {
+  portraits: 'Portre',
+  landscapes: 'Manzara',
+  editorial: 'Editoryal',
+  architecture: 'Mimari',
+  documentary: 'Belgesel',
+};
+
 export type AspectRatio = 'portrait' | 'landscape' | 'square';
 
 export interface ProjectImage {

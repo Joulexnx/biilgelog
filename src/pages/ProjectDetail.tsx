@@ -8,7 +8,7 @@ import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { getProjectBySlug } from '@/data/projects';
 import { ImageWithLightbox } from '@/components/portfolio/ImageWithLightbox';
 import { Lightbox } from '@/components/portfolio/Lightbox';
-import type { Project } from '@/types';
+import { categoryLabels, type Project } from '@/types';
 
 /**
  * Project detail page with hero image, gallery, and full-screen lightbox
@@ -105,7 +105,7 @@ export default function ProjectDetail() {
 
                 <div className="flex items-center gap-2 capitalize">
                   <span>•</span>
-                  <span>{project.category}</span>
+                  <span>{categoryLabels[project.category]}</span>
                 </div>
 
                 {project.location && (
@@ -135,7 +135,7 @@ export default function ProjectDetail() {
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 text-sm font-light tracking-wide uppercase text-muted-foreground">
                     <Camera className="size-4" />
-                    <span>Camera</span>
+                    <span>Kamera</span>
                   </div>
                   <p className="font-light text-foreground">{project.camera}</p>
                 </div>
@@ -145,7 +145,7 @@ export default function ProjectDetail() {
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 text-sm font-light tracking-wide uppercase text-muted-foreground">
                     <User className="size-4" />
-                    <span>Client</span>
+                    <span>Hazırlayan</span>
                   </div>
                   <p className="font-light text-foreground">{project.client}</p>
                 </div>

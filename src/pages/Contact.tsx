@@ -159,7 +159,7 @@ export default function Contact() {
                       <Mail className="size-5 text-muted-foreground" />
                     </div>
                     <div className="space-y-1">
-                      <p className="text-sm font-light tracking-wide text-muted-foreground">Email</p>
+                      <p className="text-sm font-light tracking-wide text-muted-foreground">E-posta</p>
                       <a
                         href={`mailto:${photographerInfo.email}`}
                         className="text-base md:text-lg font-light hover:text-muted-foreground transition-colors"
@@ -193,7 +193,7 @@ export default function Contact() {
                       <MapPin className="size-5 text-muted-foreground" />
                     </div>
                     <div className="space-y-1">
-                      <p className="text-sm font-light tracking-wide text-muted-foreground">Location</p>
+                      <p className="text-sm font-light tracking-wide text-muted-foreground">Konum</p>
                       <p className="text-base md:text-lg font-light">{photographerInfo.location}</p>
                     </div>
                   </div>

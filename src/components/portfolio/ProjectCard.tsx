@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import type { Project } from '@/types';
+import { categoryLabels, type Project } from '@/types';
 import { cn } from '@/lib/utils';
 
 interface ProjectCardProps {
@@ -67,7 +67,7 @@ export function ProjectCard({
               </h3>
               {showCategory && (
                 <div className="flex items-center gap-3 text-sm text-white/80 font-light tracking-wide">
-                  <span className="capitalize">{project.category}</span>
+                  <span className="capitalize">{categoryLabels[project.category]}</span>
                   <span>•</span>
                   <span>{project.year}</span>
                 </div>
